@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Online Voting System</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header>
+      <h1>Online Voting System</h1>
+      <p>Upload an ID proof, verify your face, and vote once every 24 hours.</p>
+    </header>
+
+    <main>
+      <section class="card" id="id-section">
+        <h2>1. Upload ID Proof</h2>
+        <div class="field-grid">
+          <label>
+            Full name
+            <input type="text" id="fullName" placeholder="Enter your name" />
+          </label>
+          <label>
+            ID number
+            <input type="text" id="idNumber" placeholder="Enter your ID number" />
+          </label>
+        </div>
+
+        <label>
+          Registered voter record
+          <select id="voterSelect">
+            <option value="">Choose a record from the database</option>
+          </select>
+        </label>
+        <button type="button" id="loadDatabaseBtn">Load registered ID from database</button>
+
+        <label class="file-control">
+          ID photo
+          <input type="file" id="idPhoto" accept="image/*" />
+        </label>
+
+        <button type="button" id="loadIdBtn">Load ID Proof</button>
+
+        <div class="image-preview" id="idPreviewContainer">
+          <img id="idPreview" alt="ID preview" hidden />
+        </div>
+      </section>
+
+      <section class="card" id="face-section">
+        <h2>2. Face Verification</h2>
+        <p>Match the face from your ID photo with your webcam and verify your ID proof against the voter database.</p>
+
+        <button type="button" id="startCameraBtn">Start Camera</button>
+        <button type="button" id="stopCameraBtn">Stop Camera</button>
+        <button type="button" id="verifyFaceBtn" disabled>Verify Face</button>
+
+        <div class="video-shell">
+          <video id="video" autoplay muted playsinline></video>
+          <canvas id="videoCanvas"></canvas>
+        </div>
+      </section>
+
+      <section class="card" id="vote-section">
+        <h2>3. Cast Your Vote</h2>
+        <p>Select a candidate and submit your vote.</p>
+
+        <fieldset id="candidateList">
+          <label><input type="radio" name="candidate" value="BJP" /> BJP</label>
+          <label><input type="radio" name="candidate" value="CONGRESS" /> CONGRESS</label>
+          <label><input type="radio" name="candidate" value="AAP" /> AAP</label>
+          <label><input type="radio" name="candidate" value="TMC" /> TMC</label>
+          <label><input type="radio" name="candidate" value="NOTA" /> NOTA</label>
+        </fieldset>
+
+        <button type="button" id="voteBtn" disabled>Submit Vote</button>
+      </section>
+
+      <section class="card" id="status-card">
+        <h2>Status</h2>
+        <div id="statusBox">Loading verification models…</div>
+      </section>
+    </main>
+  </div>
+
+  <script defer src="/node_modules/@vladmandic/face-api/dist/face-api.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>

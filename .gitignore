@@ -1,0 +1,19 @@
+# Dependency directories
+node_modules/
+
+# Backup folders
+backup-old/
+
+# Local data / runtime files
+data/votes.json
+.env
+
+# Log files
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# System files
+.DS_Store
+Thumbs.db

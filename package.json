@@ -1,0 +1,14 @@
+{
+  "name": "online-voting-system",
+  "version": "1.0.0",
+  "description": "Prototype online voting system with face verification and 24-hour vote lock",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@vladmandic/face-api": "^1.7.13",
+    "cors": "^2.8.5",
+    "express": "^4.18.4"
+  }
+}
